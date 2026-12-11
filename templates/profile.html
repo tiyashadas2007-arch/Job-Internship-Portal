@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile - JobPortal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #263248;
+        }
+
+        .navbar {
+            background: #172554;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            color: white;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            color: #172554;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #64748b;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        input[type="file"] {
+            background: #f8fafc;
+        }
+
+        .help-text {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .flash-message {
+            padding: 12px;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .navbar a {
+                margin: 8px;
+            }
+
+            .profile-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2>JobPortal</h2>
+
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/jobs">Jobs</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="profile-card">
+
+            <div class="heading">
+                <h1>My Student Profile 👤</h1>
+                <p>Update your personal information and resume.</p>
+            </div>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="flash-message">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" name="phone"
+                           value="{{ profile.phone if profile else '' }}"
+                           placeholder="Enter phone number">
+                </div>
+
+                <div class="form-group">
+                    <label>Education</label>
+                    <input type="text" name="education"
+                           value="{{ profile.education if profile else '' }}"
+                           placeholder="Enter your education">
+                </div>
+
+                <div class="form-group">
+                    <label>Skills</label>
+                    <textarea name="skills"
+                              placeholder="Enter your skills">{{ profile.skills if profile else '' }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Upload Resume</label>
+                    <input type="file" name="resume" accept=".pdf,.docx">
+                    <p class="help-text">Only PDF and DOCX files are allowed.</p>
+
+                    {% if profile and profile.resume_filename %}
+                        <p class="help-text">Current Resume: {{ profile.resume_filename }}</p>
+                    {% endif %}
+                </div>
+
+                <button type="submit">Save Profile</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

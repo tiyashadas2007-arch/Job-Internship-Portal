@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Job Posts - JobPortal</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #263248;
+        }
+
+        .navbar {
+            background: #172554;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .navbar h2 {
+            color: white;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #2563eb, #7c3aed);
+            padding: 40px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        .top-section h2 {
+            color: #172554;
+        }
+
+        .post-btn {
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .post-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .job-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 13px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid #2563eb;
+        }
+
+        .job-card h2 {
+            color: #172554;
+            margin-bottom: 15px;
+        }
+
+        .job-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .info-box {
+            background: #f8fafc;
+            padding: 13px;
+            border-radius: 8px;
+        }
+
+        .info-box strong {
+            display: block;
+            color: #172554;
+            margin-bottom: 7px;
+        }
+
+        .info-box span {
+            color: #475569;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .status {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .flash-message {
+            background: #dcfce7;
+            color: #166534;
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+
+        .empty-box {
+            background: white;
+            padding: 45px 20px;
+            text-align: center;
+            border-radius: 13px;
+            color: #64748b;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .empty-box h2 {
+            color: #172554;
+            margin-bottom: 12px;
+        }
+
+        .empty-box a {
+            display: inline-block;
+            margin-top: 20px;
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .bottom-link {
+            text-align: center;
+            margin: 35px 0;
+        }
+
+        .bottom-link a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 650px) {
+            .job-info {
+                grid-template-columns: 1fr;
+            }
+
+            .top-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2>JobPortal</h2>
+        <a href="/recruiter-dashboard">← Dashboard</a>
+    </div>
+
+    <section class="hero">
+        <h1>My Job & Internship Posts 📋</h1>
+        <p>Manage and track all your posted opportunities.</p>
+    </section>
+
+    <div class="container">
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="flash-message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="top-section">
+            <h2>Your Posted Opportunities</h2>
+
+            <a href="/post-job" class="post-btn">
+                + Post New Opportunity
+            </a>
+        </div>
+
+        {% if jobs %}
+
+            {% for job in jobs %}
+
+                <div class="job-card">
+
+                    <span class="badge">{{ job.job_type }}</span>
+
+                    <h2>{{ job.title }}</h2>
+
+                    <div class="job-info">
+
+                        <div class="info-box">
+                            <strong>📍 Location</strong>
+                            <span>{{ job.location }}</span>
+                        </div>
+
+                        <div class="info-box">
+                            <strong>💰 Salary / Stipend</strong>
+                            <span>{{ job.salary }}</span>
+                        </div>
+
+                        <div class="info-box">
+                            <strong>🛠 Required Skills</strong>
+                            <span>{{ job.skills_required }}</span>
+                        </div>
+
+                        <div class="info-box">
+                            <strong>📌 Status</strong>
+                            <span class="badge status">{{ job.status }}</span>
+                        </div>
+
+                        <div class="info-box">
+                            <strong>📅 Application Deadline</strong>
+                            <span>{{ job.deadline }}</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-box">
+                <h2>No Jobs Posted Yet!</h2>
+                <p>You haven't posted any jobs or internships yet.</p>
+
+                <a href="/post-job">Post Your First Opportunity</a>
+            </div>
+
+        {% endif %}
+
+        <div class="bottom-link">
+            <a href="/dashboard">← Back to Dashboard</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

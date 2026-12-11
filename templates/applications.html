@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Applications - JobPortal</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #263248;
+        }
+
+        .navbar {
+            background: #172554;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .navbar h2 {
+            color: white;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #2563eb, #7c3aed);
+            padding: 40px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            color: #172554;
+            margin-bottom: 22px;
+        }
+
+        .application-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 13px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid #2563eb;
+        }
+
+        .application-card h2 {
+            color: #172554;
+            margin-bottom: 15px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .info-box {
+            background: #f8fafc;
+            padding: 14px;
+            border-radius: 8px;
+        }
+
+        .info-box strong {
+            display: block;
+            color: #172554;
+            margin-bottom: 7px;
+        }
+
+        .info-box span {
+            color: #475569;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .accepted {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .empty-box {
+            background: white;
+            padding: 45px 20px;
+            text-align: center;
+            border-radius: 13px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .empty-box h2 {
+            color: #172554;
+            margin-bottom: 12px;
+        }
+
+        .empty-box p {
+            color: #64748b;
+        }
+
+        .browse-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 22px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .bottom-link {
+            text-align: center;
+            margin: 35px 0;
+        }
+
+        .bottom-link a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 650px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2>JobPortal</h2>
+        <a href="/dashboard">← Dashboard</a>
+    </div>
+
+    <section class="hero">
+        <h1>My Applications 📄</h1>
+        <p>Track the progress of your job and internship applications.</p>
+    </section>
+
+    <div class="container">
+
+        <h2 class="section-title">Application History</h2>
+
+        {% if applications %}
+
+            {% for application in applications %}
+
+                <div class="application-card">
+
+                    <h2>{{ application.job_title }}</h2>
+
+                    <div class="info-grid">
+
+                        <div class="info-box">
+                            <strong>🏢 Company</strong>
+                            <span>{{ application.company_name or "Not specified" }}</span>
+                        </div>
+
+                        <div class="info-box">
+                            <strong>💼 Job Type</strong>
+                            <span>{{ application.job_type }}</span>
+                        </div>
+
+                        <div class="info-box">
+                            <strong>📍 Location</strong>
+                            <span>{{ application.location }}</span>
+                        </div>
+
+                        <div class="info-box">
+                            <strong>📌 Application Status</strong>
+
+                            {% if application.status == 'Accepted' %}
+                                <span class="status accepted">✓ Accepted</span>
+
+                            {% elif application.status == 'Rejected' %}
+                                <span class="status rejected">✕ Rejected</span>
+
+                            {% else %}
+                                <span class="status pending">⏳ Pending</span>
+                            {% endif %}
+
+                        </div>
+
+                        <div class="info-box">
+                            <strong>📅 Applied On</strong>
+                            <span>{{ application.applied_at }}</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-box">
+                <h2>No Applications Yet!</h2>
+                <p>You haven't applied for any jobs or internships yet.</p>
+
+                <a href="/jobs" class="browse-btn">
+                    Browse Opportunities
+                </a>
+            </div>
+
+        {% endif %}
+
+        <div class="bottom-link">
+            <a href="/dashboard">← Back to Dashboard</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

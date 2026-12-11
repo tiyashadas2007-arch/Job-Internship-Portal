@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job & Internship Portal</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f8faff;
+            color: #263248;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 7%;
+            background: white;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #263248;
+            margin-left: 22px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #2563eb;
+        }
+
+        .hero {
+            padding: 100px 7%;
+            text-align: center;
+            background: linear-gradient(120deg, #2563eb, #7c3aed);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .buttons a {
+            display: inline-block;
+            padding: 14px 25px;
+            margin: 8px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .primary {
+            background: white;
+            color: #2563eb;
+        }
+
+        .secondary {
+            border: 2px solid white;
+            color: white;
+        }
+
+        .section {
+            padding: 65px 7%;
+            text-align: center;
+        }
+
+        .section h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            color: #64748b;
+            margin-bottom: 35px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        }
+
+        .feature-card h3 {
+            margin: 15px 0;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .feature-icon {
+            font-size: 38px;
+        }
+
+        .cta {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .cta h2 {
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            margin-bottom: 25px;
+        }
+
+        .cta a {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        footer {
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        @media (max-width: 800px) {
+            nav {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav a {
+                margin: 8px;
+                display: inline-block;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">JobPortal</div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/jobs">Find Jobs</a>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Find Your Dream Job Today!</h1>
+
+        <p>
+            Discover exciting job and internship opportunities.
+            Connect with recruiters and build your future career.
+        </p>
+
+        <div class="buttons">
+            <a href="/jobs" class="primary">Explore Jobs</a>
+            <a href="/register" class="secondary">Get Started</a>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Why Choose JobPortal?</h2>
+
+        <p class="section-description">
+            Everything you need to take the next step in your career.
+        </p>
+
+        <div class="features">
+
+            <div class="feature-card">
+                <div class="feature-icon">💼</div>
+                <h3>Find Opportunities</h3>
+                <p>Explore job openings and internships that match your skills.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📄</div>
+                <h3>Easy Applications</h3>
+                <p>Apply for opportunities and track your application status.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🏢</div>
+                <h3>Connect with Recruiters</h3>
+                <p>Discover companies and connect with potential employers.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="cta">
+        <h2>Ready to Start Your Career?</h2>
+        <p>Create your account and explore new opportunities today.</p>
+        <a href="/register">Join Now</a>
+    </section>
+
+    <footer>
+        <p>© 2026 Job & Internship Portal. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

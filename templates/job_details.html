@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ job.title }} - JobPortal</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #263248;
+        }
+
+        .navbar {
+            background: #172554;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .navbar h2 {
+            color: white;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #2563eb, #7c3aed);
+            padding: 45px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 17px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .details-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .company {
+            color: #64748b;
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .info-box {
+            background: #f8fafc;
+            padding: 18px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .info-box strong {
+            display: block;
+            color: #172554;
+            margin-bottom: 8px;
+        }
+
+        .info-box span {
+            color: #475569;
+        }
+
+        .section {
+            margin-top: 30px;
+        }
+
+        .section h3 {
+            color: #172554;
+            margin-bottom: 12px;
+            font-size: 21px;
+        }
+
+        .section p {
+            color: #475569;
+            line-height: 1.8;
+        }
+
+        .skills {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 9px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 13px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .apply-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .apply-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .back-btn {
+            background: #e2e8f0;
+            color: #172554;
+        }
+
+        .back-btn:hover {
+            background: #cbd5e1;
+        }
+
+        @media(max-width: 650px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+            }
+
+            .details-card {
+                padding: 22px;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2>JobPortal</h2>
+        <a href="/jobs">← Browse Jobs</a>
+    </div>
+
+    <section class="hero">
+        <h1>Job Details</h1>
+        <p>Explore this opportunity and take the next step in your career.</p>
+    </section>
+
+    <div class="container">
+
+        <div class="details-card">
+
+            <span class="badge">{{ job.job_type }}</span>
+
+            <h1>{{ job.title }}</h1>
+
+            <p class="company">🏢 {{ job.company_name }}</p>
+
+            <div class="info-grid">
+
+                <div class="info-box">
+                    <strong>📍 Location</strong>
+                    <span>{{ job.location }}</span>
+                </div>
+
+                <div class="info-box">
+                    <strong>💰 Salary / Stipend</strong>
+                    <span>{{ job.salary }}</span>
+                </div>
+
+                <div class="info-box">
+                    <strong>📅 Application Deadline</strong>
+                    <span>{{ job.deadline }}</span>
+                </div>
+
+                <div class="info-box">
+                    <strong>💼 Opportunity Type</strong>
+                    <span>{{ job.job_type }}</span>
+                </div>
+
+            </div>
+
+            <div class="section">
+                <h3>🛠 Required Skills</h3>
+                <p class="skills">{{ job.skills_required }}</p>
+            </div>
+
+            <div class="section">
+                <h3>📄 Job Description</h3>
+                <p>{{ job.description }}</p>
+            </div>
+
+            <div class="actions">
+
+                <a href="/jobs" class="btn back-btn">
+                    ← Back to Jobs
+                </a>
+
+                {% if session.get('role') == 'student' %}
+                    <form method="POST" action="/apply/{{ job.id }}">
+                        <button type="submit" class="btn apply-btn">
+                            Apply Now →
+                        </button>
+                    </form>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

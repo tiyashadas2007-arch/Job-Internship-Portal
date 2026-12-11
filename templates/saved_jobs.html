@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Saved Jobs - JobPortal</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #263248;
+        }
+
+        .navbar {
+            background: #172554;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .navbar h2 {
+            color: white;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #2563eb, #7c3aed);
+            padding: 40px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            color: #172554;
+            margin-bottom: 22px;
+        }
+
+        .job-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 13px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid #7c3aed;
+        }
+
+        .job-card h2 {
+            color: #172554;
+            margin-bottom: 15px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 7px 14px;
+            border-radius: 20px;
+            background: #ede9fe;
+            color: #6d28d9;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .info-box {
+            background: #f8fafc;
+            padding: 14px;
+            border-radius: 8px;
+        }
+
+        .info-box strong {
+            display: block;
+            color: #172554;
+            margin-bottom: 7px;
+        }
+
+        .info-box span {
+            color: #475569;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .details-btn {
+            display: inline-block;
+            padding: 11px 18px;
+            background: #2563eb;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .details-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .remove-btn {
+            padding: 11px 18px;
+            background: #fee2e2;
+            color: #b91c1c;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .remove-btn:hover {
+            background: #fecaca;
+        }
+
+        .flash-message {
+            background: #dcfce7;
+            color: #166534;
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+
+        .empty-box {
+            background: white;
+            padding: 45px 20px;
+            text-align: center;
+            border-radius: 13px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .empty-box h2 {
+            color: #172554;
+            margin-bottom: 12px;
+        }
+
+        .empty-box p {
+            color: #64748b;
+        }
+
+        .browse-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 22px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .bottom-link {
+            text-align: center;
+            margin: 35px 0;
+        }
+
+        .bottom-link a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 650px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2>JobPortal</h2>
+        <a href="/dashboard">← Dashboard</a>
+    </div>
+
+    <section class="hero">
+        <h1>My Saved Jobs ⭐</h1>
+        <p>Keep track of opportunities you are interested in.</p>
+    </section>
+
+    <div class="container">
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="flash-message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <h2 class="section-title">Your Saved Opportunities</h2>
+
+        {% if jobs %}
+
+            {% for job in jobs %}
+
+                <div class="job-card">
+
+                    <span class="badge">{{ job.job_type }}</span>
+
+                    <h2>{{ job.title }}</h2>
+
+                    <div class="info-grid">
+
+                        <div class="info-box">
+                            <strong>🏢 Company</strong>
+                            <span>{{ job.company_name }}</span>
+                        </div>
+
+                        <div class="info-box">
+                            <strong>📍 Location</strong>
+                            <span>{{ job.location }}</span>
+                        </div>
+
+                        <div class="info-box">
+                            <strong>💰 Salary / Stipend</strong>
+                            <span>{{ job.salary }}</span>
+                        </div>
+
+                    </div>
+
+                    <div class="actions">
+
+                        <a href="/job/{{ job.id }}" class="details-btn">
+                            View Details →
+                        </a>
+
+                        <form method="POST" action="/remove-saved-job/{{ job.id }}">
+                            <button type="submit" class="remove-btn">
+                                ✕ Remove Saved Job
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-box">
+                <h2>No Saved Jobs Yet!</h2>
+                <p>You haven't saved any jobs or internships yet.</p>
+
+                <a href="/jobs" class="browse-btn">
+                    Browse Opportunities
+                </a>
+            </div>
+
+        {% endif %}
+
+        <div class="bottom-link">
+            <a href="/jobs">← Browse Jobs</a>
+            <br><br>
+            <a href="/dashboard">← Back to Dashboard</a>
+        </div>
+
+    </div>
+
+</body>
+</html>
